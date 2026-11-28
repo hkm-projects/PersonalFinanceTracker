@@ -11,7 +11,7 @@ namespace FinanceTrackerV2._1
         [STAThread]
         static void Main()
         {
-            BankAccount bankOne = new BankAccount();
+            /* BankAccount bankOne = new BankAccount();
             bankOne.Name = "MyBankAccount";
             bankOne.InterestRate = 5;
             bankOne.BankBalance = 2000;
@@ -93,13 +93,13 @@ namespace FinanceTrackerV2._1
 
 
 
-            List<Portfolio> portfolios = test.RetrievePortfolios();
+            List<Portfolio> portfolios = test.RetrievePortfolios();*/
 
 
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+            Application.Run(new GoalsDisplayForm());
         }
     }
 }

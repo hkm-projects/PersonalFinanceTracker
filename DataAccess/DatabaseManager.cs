@@ -21,7 +21,7 @@ namespace FinanceTrackerV2._1.DataAccess
             var insert = DBConnection.CreateCommand();
             insert.CommandText = """
                     INSERT INTO Goals(Name, Amount, Description)
-                    VALUES ($Gname,$Gamt,$Gdesc);
+                    VALUES ($Gname,$Gamt,$Gdesc)                   
 
                     """;
 
@@ -31,6 +31,43 @@ namespace FinanceTrackerV2._1.DataAccess
             insert.ExecuteNonQuery();
 
 
+        }
+
+        public void Update(Goal goal)
+        {
+            using var DBConnection = new SqliteConnection(connectionstring);
+            DBConnection.Open();
+
+            var update = DBConnection.CreateCommand();
+            update.CommandText = """
+                    UPDATE Goals
+                    SET Name = $Gname,
+                        Amount = $Gamt,
+                        Description = $Gdesc
+                    WHERE GoalID = $gid;
+                                       
+
+                    """;
+
+            update.Parameters.AddWithValue("$gid",goal.GoalID);
+            update.Parameters.AddWithValue("$Gname", goal.Name);
+            update.Parameters.AddWithValue("$Gamt", goal.Amount);
+            update.Parameters.AddWithValue("$Gdesc", goal.Description);
+            update.ExecuteNonQuery();
+        }
+
+        public void DeleteGoal(int ID)
+        {
+
+            using var DBConnection = new SqliteConnection(connectionstring);
+            DBConnection.Open();
+            var delete = DBConnection.CreateCommand();
+            delete.CommandText = """
+                DELETE FROM Goals
+                WHERE GoalID = $gid;
+                """;
+            delete.Parameters.AddWithValue("$gid", ID);
+            delete.ExecuteNonQuery();
         }
 
         public void Add(Portfolio portfolio)
@@ -151,6 +188,8 @@ namespace FinanceTrackerV2._1.DataAccess
 
                 """;
 
+            
+
             using var reader = retrieve.ExecuteReader();
             List<Goal> result = new List<Goal>();
             while (reader.Read())
@@ -163,6 +202,39 @@ namespace FinanceTrackerV2._1.DataAccess
                 );
 
                 result.Add(g);
+
+            }
+
+            return result;
+        }
+
+        public Goal RetrieveGoal(int ID)
+        {
+            Goal result = null;
+            using var DBConnection = new SqliteConnection(connectionstring);
+            DBConnection.Open();
+
+            var retrieve = DBConnection.CreateCommand();
+            retrieve.CommandText = """
+                SELECT GoalID, Amount, Name, Description
+                FROM Goals
+                WHERE GoalID = $gid;
+
+                """;
+            retrieve.Parameters.AddWithValue("$gid", ID);
+
+            using var reader = retrieve.ExecuteReader();
+            
+            if (reader.Read())
+            {
+                result = new Goal(
+                    reader.GetInt32(0),
+                    reader.GetDouble(1),
+                    reader.GetString(2),
+                    reader.GetString(3)
+                );
+
+                
 
             }
 
