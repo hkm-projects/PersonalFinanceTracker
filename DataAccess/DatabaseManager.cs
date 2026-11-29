@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using static System.Net.Mime.MediaTypeNames;
 
-namespace FinanceTrackerV2._1.DataAccess 
+namespace FinanceTrackerV2._1.DataAccess
 {
     internal class DatabaseManager
     {
@@ -49,7 +49,7 @@ namespace FinanceTrackerV2._1.DataAccess
 
                     """;
 
-            update.Parameters.AddWithValue("$gid",goal.GoalID);
+            update.Parameters.AddWithValue("$gid", goal.GoalID);
             update.Parameters.AddWithValue("$Gname", goal.Name);
             update.Parameters.AddWithValue("$Gamt", goal.Amount);
             update.Parameters.AddWithValue("$Gdesc", goal.Description);
@@ -100,7 +100,7 @@ namespace FinanceTrackerV2._1.DataAccess
             insert.Parameters.AddWithValue("$pID", bankacc.PortfolioID);
             insert.Parameters.AddWithValue("$type", "BANK");
             insert.Parameters.AddWithValue("$accname", bankacc.Name);
-            
+
             insert.ExecuteNonQuery();
 
             int accountid = RetrieveAccountID(bankacc.Name);
@@ -132,7 +132,7 @@ namespace FinanceTrackerV2._1.DataAccess
             insert.Parameters.AddWithValue("$pID", credacc.PortfolioID);
             insert.Parameters.AddWithValue("$type", "CREDIT");
             insert.Parameters.AddWithValue("$accname", credacc.Name);
-            
+
             insert.ExecuteNonQuery();
 
             int accountid = RetrieveAccountID(credacc.Name);
@@ -152,6 +152,53 @@ namespace FinanceTrackerV2._1.DataAccess
 
         }
 
+        public void Update(BankAccount b)
+        {
+            using var DBConnection = new SqliteConnection(connectionstring);
+            DBConnection.Open();
+
+            var update = DBConnection.CreateCommand();
+            update.CommandText = """
+                    UPDATE Accounts
+                    SET AccountName = $name                     
+                    WHERE AccountID = $aid;
+                                       
+                    UPDATE BankAccounts 
+                    SET Balance = $balance,
+                    InterestRate = $rate
+                    WHERE AccountID = $aid;
+                    """;
+
+            update.Parameters.AddWithValue("$name", b.Name);
+            update.Parameters.AddWithValue("$aid", b.AccountID);
+            update.Parameters.AddWithValue("$balance", b.BankBalance);
+            update.Parameters.AddWithValue("$rate", b.InterestRate);
+            update.ExecuteNonQuery();
+        }
+
+        public void Update(CreditAccount c)
+        {
+            using var DBConnection = new SqliteConnection(connectionstring);
+            DBConnection.Open();
+
+            var update = DBConnection.CreateCommand();
+            update.CommandText = """
+                    UPDATE Accounts
+                    SET AccountName = $name                     
+                    WHERE AccountID = $aid;
+                                       
+                    UPDATE CreditAccounts 
+                    SET CreditLimit = $lim                    
+                    WHERE AccountID = $aid;
+                    """;
+
+            update.Parameters.AddWithValue("$name", c.Name);
+            update.Parameters.AddWithValue("$aid", c.AccountID);
+            update.Parameters.AddWithValue("$lim", c.CreditLimit);
+            update.ExecuteNonQuery();
+        }
+
+
         public void Add(Transaction t)
         {
             using var DBConnection = new SqliteConnection(connectionstring);
@@ -159,8 +206,8 @@ namespace FinanceTrackerV2._1.DataAccess
 
             var insert = DBConnection.CreateCommand();
             insert.CommandText = """
-                INSERT INTO Transactions(AccountID,Amount,Name,Category)
-                values($aID,$amt,$name,$cat);
+                INSERT INTO Transactions(AccountID,Amount,Name,Category,Date)
+                values($aID,$amt,$name,$cat,$date);
 
                 """;
 
@@ -168,6 +215,7 @@ namespace FinanceTrackerV2._1.DataAccess
             insert.Parameters.AddWithValue("$amt", t.Amount);
             insert.Parameters.AddWithValue("$name", t.Name);
             insert.Parameters.AddWithValue("$cat", t.Category);
+            insert.Parameters.AddWithValue("$date", t.Date.ToString("yyyy-MM-dd"));
 
             insert.ExecuteNonQuery();
 
@@ -188,7 +236,7 @@ namespace FinanceTrackerV2._1.DataAccess
 
                 """;
 
-            
+
 
             using var reader = retrieve.ExecuteReader();
             List<Goal> result = new List<Goal>();
@@ -224,7 +272,7 @@ namespace FinanceTrackerV2._1.DataAccess
             retrieve.Parameters.AddWithValue("$gid", ID);
 
             using var reader = retrieve.ExecuteReader();
-            
+
             if (reader.Read())
             {
                 result = new Goal(
@@ -234,7 +282,7 @@ namespace FinanceTrackerV2._1.DataAccess
                     reader.GetString(3)
                 );
 
-                
+
 
             }
 
@@ -252,7 +300,7 @@ namespace FinanceTrackerV2._1.DataAccess
                 FROM Portfolios
                 WHERE Name = $name;
                 """;
-            idquery.Parameters.AddWithValue("$name",name);
+            idquery.Parameters.AddWithValue("$name", name);
             int p_id = Convert.ToInt32(idquery.ExecuteScalar());
 
             return p_id;
@@ -268,13 +316,13 @@ namespace FinanceTrackerV2._1.DataAccess
                 FROM Accounts
                 WHERE AccountName = $accname;
                 """;
-            idquery.Parameters.AddWithValue("$accname", acc_name);            
+            idquery.Parameters.AddWithValue("$accname", acc_name);
             int acc_id = Convert.ToInt32(idquery.ExecuteScalar());
             return acc_id;
 
         }
 
-       public List<Portfolio> RetrievePortfolios()
+        public List<Portfolio> RetrievePortfolios()
         {
             using var DBConnection = new SqliteConnection(connectionstring);
             DBConnection.Open();
@@ -289,7 +337,7 @@ namespace FinanceTrackerV2._1.DataAccess
                 a.AccountID, a.Type, a.AccountName, 
                 b.InterestRate,b.Balance,
                 c.CreditLimit,
-                t.TransactionID,t.Amount,t.name as TransactionName,t.Category
+                t.TransactionID,t.Amount,t.name as TransactionName,t.Category,t.Date
                 FROM Portfolios p 
                 LEFT JOIN Accounts a on p.PortfolioID = a.PortfolioID 
                 LEFT JOIN BankAccounts b on a.AccountID = b.AccountID
@@ -314,14 +362,14 @@ namespace FinanceTrackerV2._1.DataAccess
 
                 int validP = Convert.ToInt32(reader["ValidPortfolio"]);
 
-                if(validP == -1)
+                if (validP == -1)
                 {
                     continue;
                 }
 
 
 
-                int portfolioID = Convert.ToInt32( reader["PortfolioID"]);
+                int portfolioID = Convert.ToInt32(reader["PortfolioID"]);
 
                 foreach (Portfolio p in result)
                 {
@@ -344,7 +392,7 @@ namespace FinanceTrackerV2._1.DataAccess
 
                 int validA = Convert.ToInt32(reader["ValidAccount"]);
 
-                if(validA == -1)
+                if (validA == -1)
                 {
                     continue;
                 }
@@ -370,7 +418,7 @@ namespace FinanceTrackerV2._1.DataAccess
 
                         double interestRate = (double)reader["InterestRate"];
                         double balance = (double)reader["Balance"];
-                        BankAccount b = new BankAccount(accountID, currentPortfolio.PortfolioID, acc_name, interestRate, balance);
+                        BankAccount b = new BankAccount(accountID, currentPortfolio.PortfolioID, acc_name,interestRate,balance);
                         currentPortfolio.Accounts.Add(b);
                         currentAccount = b;
                     }
@@ -410,10 +458,12 @@ namespace FinanceTrackerV2._1.DataAccess
 
                 if (!found)
                 {
+                    DateTime date = DateTime.Parse((string)reader["Date"]);
+
                     double amount = (double)reader["Amount"];
                     string t_name = (string)reader["TransactionName"];
                     string category = (string)reader["Category"];
-                    Transaction t = new Transaction(currentAccount.AccountID, amount, t_name, transactionID, category);
+                    Transaction t = new Transaction(currentAccount.AccountID, amount, t_name, transactionID, category, date);
                     currentAccount.Transactions.Add(t);
                     currentTransaction = t;
                 }
@@ -421,7 +471,7 @@ namespace FinanceTrackerV2._1.DataAccess
             }
             return result;
 
-        } 
+        }
 
 
         public List<Account> RetrieveAccounts(int portfolioID)
@@ -437,11 +487,11 @@ namespace FinanceTrackerV2._1.DataAccess
                 FROM Accounts 
                 Where PortfolioID = $pid;
 
-                """; 
+                """;
 
             retrieve.Parameters.AddWithValue("$pid", portfolioID);
 
-            using var reader = retrieve.ExecuteReader(); 
+            using var reader = retrieve.ExecuteReader();
             List<Account> result = new List<Account>();
 
             while (reader.Read())
@@ -458,7 +508,45 @@ namespace FinanceTrackerV2._1.DataAccess
 
         }
 
+        internal List<Transaction> RetrieveTransactions(int acc_ID)
+        {
+           
+
+
+            using var DBConnection = new SqliteConnection(connectionstring);
+            DBConnection.Open();
+
+            var retrieve = DBConnection.CreateCommand();
+
+            retrieve.CommandText = """
+                SELECT TransactionID, AccountID, Amount, Name, Category,Date
+                FROM Transactions 
+                Where AccountID = $aid;
+
+                """;
+
+            retrieve.Parameters.AddWithValue("$aid", acc_ID);
+
+            using var reader = retrieve.ExecuteReader();
+            List<Transaction> result = new List<Transaction>();
+
+            while (reader.Read())
+            {
+                double amount = reader.GetDouble(2);
+                string name = reader.GetString(3);
+                int T_ID = reader.GetInt32(0);
+                string category = reader.GetString(4);
+                DateTime date = Convert.ToDateTime((reader.GetString(5)));
+
+                Transaction t = new Transaction(acc_ID, amount, name, T_ID, category, date);
+                   
+                result.Add(t);                
+            }
+
+            return result;
+        }
     }
+
 }
 
     
