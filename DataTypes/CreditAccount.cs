@@ -27,7 +27,7 @@ namespace FinanceTrackerV2._1.DataTypes
                 creditDebt += t.Amount;
             }
 
-            double balance = CreditLimit - creditDebt;
+            double balance = CreditLimit + creditDebt;
 
             return balance;
         }

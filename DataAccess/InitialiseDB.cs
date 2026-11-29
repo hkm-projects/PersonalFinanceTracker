@@ -64,6 +64,7 @@ namespace FinanceTrackerV2._1.DataAccess
                     Amount REAL NOT NULL, 
                     Name TEXT NOT NULL, 
                     Category TEXT NOT NULL, 
+                    Date TEXT NOT NULL,
                     FOREIGN KEY (AccountID)
                         REFERENCES Accounts (AccountID)
                     );
