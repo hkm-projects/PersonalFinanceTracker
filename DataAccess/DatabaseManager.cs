@@ -152,6 +152,8 @@ namespace FinanceTrackerV2._1.DataAccess
 
         }
 
+
+
         public void Update(BankAccount b)
         {
             using var DBConnection = new SqliteConnection(connectionstring);
@@ -198,6 +200,28 @@ namespace FinanceTrackerV2._1.DataAccess
             update.ExecuteNonQuery();
         }
 
+        public void DeleteAccount(int ID)
+        {
+            using var DBConnection = new SqliteConnection(connectionstring);
+            DBConnection.Open();
+            var delete = DBConnection.CreateCommand();
+            delete.CommandText = """
+                DELETE FROM Transactions
+                WHERE AccountID = $aid;
+
+                DELETE FROM BankAccounts
+                WHERE AccountID = $aid;
+
+                DELETE FROM CreditAccounts
+                WHERE AccountID = $aid;
+
+                DELETE FROM Accounts
+                WHERE AccountID = $aid;
+                """;
+            delete.Parameters.AddWithValue("$aid", ID);
+            delete.ExecuteNonQuery();
+        }
+
 
         public void Add(Transaction t)
         {
@@ -219,6 +243,43 @@ namespace FinanceTrackerV2._1.DataAccess
 
             insert.ExecuteNonQuery();
 
+        }
+
+        public void Update(Transaction t)
+        {
+            using var DBConnection = new SqliteConnection(connectionstring);
+            DBConnection.Open();
+
+            var update = DBConnection.CreateCommand();
+            update.CommandText = """
+                UPDATE Transactions
+                SET Amount = $amt,
+                Name = $name,
+                Category = $cat,
+                Date = $date
+                WHERE TransactionID = $tid;
+                """;
+
+            update.Parameters.AddWithValue("$tid", t.TransactionID);
+            update.Parameters.AddWithValue("$amt", t.Amount);
+            update.Parameters.AddWithValue("$name", t.Name);
+            update.Parameters.AddWithValue("$cat", t.Category);
+            update.Parameters.AddWithValue("$date", t.Date.ToString("yyyy-MM-dd"));
+
+            update.ExecuteNonQuery();
+        }
+
+        public void DeleteTransaction(int ID)
+        {
+            using var DBConnection = new SqliteConnection(connectionstring);
+            DBConnection.Open();
+            var delete = DBConnection.CreateCommand();
+            delete.CommandText = """
+                DELETE FROM Transactions
+                WHERE TransactionID = $tid;
+                """;
+            delete.Parameters.AddWithValue("$tid", ID);
+            delete.ExecuteNonQuery();
         }
 
 
@@ -499,7 +560,7 @@ namespace FinanceTrackerV2._1.DataAccess
                 Account a = new Account();
                 a.AccountID = reader.GetInt32(0);
                 a.PortfolioID = reader.GetInt32(1);
-                a.Name = reader.GetString(2);
+                a.Name = reader.GetString(3);
 
                 result.Add(a);
             }

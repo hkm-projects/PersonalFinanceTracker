@@ -19,6 +19,7 @@ namespace FinanceTrackerV2._1.UserInterface
         TransactionForm tform = null;
         int Acc_ID = 0;
         Account CurrentAccount = null;
+        Transaction current = null;
 
 
         public AccountDetailsForm()
@@ -81,7 +82,30 @@ namespace FinanceTrackerV2._1.UserInterface
 
         private void btn_EditTransaction_Click(object sender, EventArgs e)
         {
+            if (dgv_transactions.SelectedRows.Count != 1)
+            {
+                MessageBox.Show("Please choose 1 transaction to edit", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
+            }
+
+            DataGridViewRow trow = dgv_transactions.SelectedRows[0];
+            int tid = Convert.ToInt32(trow.Cells[0].Value);
+            List<Transaction> transactions = dbmanager.RetrieveTransactions(Acc_ID);
+            
+            foreach(Transaction t in transactions)
+            {
+                if(t.TransactionID == tid)
+                {
+                    current = t;
+                }
+            }
+
+            if (current != null)
+            {
+                this.Hide();
+                tform = new TransactionForm(this, current);
+                tform.Show();
+            }
         }
 
         private void btn_AddTransaction_Click(object sender, EventArgs e)
@@ -94,6 +118,15 @@ namespace FinanceTrackerV2._1.UserInterface
 
         private void btn_DeleteTransaction_Click(object sender, EventArgs e)
         {
+            if(dgv_transactions.SelectedRows.Count != 1)
+            {
+                MessageBox.Show("Please choose only one transaction to delete", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            DataGridViewRow trow = dgv_transactions.SelectedRows[0];
+            int tid = Convert.ToInt32(trow.Cells[0].Value);
+            dbmanager.DeleteTransaction(tid);
+            refreshTransactions(sender, e);
 
         }
 

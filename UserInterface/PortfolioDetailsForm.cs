@@ -123,6 +123,7 @@ namespace FinanceTrackerV2._1.UserInterface
 
         private void btn_EditAccounts_Click(object sender, EventArgs e)
         {
+            
             if (dgv_Accounts.SelectedRows.Count != 1)
             {
                 MessageBox.Show("Only choose 1 row from the table", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -156,7 +157,17 @@ namespace FinanceTrackerV2._1.UserInterface
 
         private void btn_DeleteAccount_Click(object sender, EventArgs e)
         {
+            if (dgv_Accounts.SelectedRows.Count != 1)
+            {
+                MessageBox.Show("Please choose 1 account to delete", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
+            }
+
+            DataGridViewRow acc_row = dgv_Accounts.SelectedRows[0];
+            int acc_ID = Convert.ToInt32(acc_row.Cells[0].Value);
+            dbmanager.DeleteAccount(acc_ID);
+            Portfolios = dbmanager.RetrievePortfolios();
+            refreshAccounts(sender, e, Portfolios[0]);
         }
 
         private void dgv_Accounts_CellContentClick(object sender, DataGridViewCellEventArgs e)
