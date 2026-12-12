@@ -38,6 +38,7 @@ namespace FinanceTrackerV2._1.DataAccess
                     PortfolioID INTEGER NOT NULL,
                     Type TEXT NOT NULL, 
                     AccountName TEXT NOT NULL UNIQUE,
+                    CreationDate TEXT NOT NULL,
                     FOREIGN KEY (PortfolioID)
                         REFERENCES Portfolios(PortfolioID)
                     );

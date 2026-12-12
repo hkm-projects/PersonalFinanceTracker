@@ -51,5 +51,33 @@ namespace FinanceTrackerV2._1.DataTypes
 
             return balance;
         }
+
+        public double TotalBalance(DateTime current)
+        {
+            double balance = 0;
+
+            foreach (Account a in Accounts)
+            {
+
+                balance += a.RetrieveBalance(current);
+
+            }
+
+            return balance;
+        }
+
+        public DateTime OldestAccountDate()
+        {
+            DateTime Oldest = DateTime.Now;
+            foreach (Account a in Accounts)
+            {
+                if(Oldest >= a.CreationDate)
+                {
+                    Oldest = a.CreationDate;
+                }
+            }
+
+            return Oldest;
+        }
     }
 }

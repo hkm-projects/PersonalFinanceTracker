@@ -48,6 +48,8 @@
             label6 = new Label();
             label7 = new Label();
             txt_RemainingFunds = new TextBox();
+            label8 = new Label();
+            dt_Creation = new DateTimePicker();
             ((System.ComponentModel.ISupportInitialize)dgv_transactions).BeginInit();
             SuspendLayout();
             // 
@@ -84,7 +86,7 @@
             combo_AccountType.Items.AddRange(new object[] { "BANK", "CREDIT" });
             combo_AccountType.Location = new Point(159, 19);
             combo_AccountType.Name = "combo_AccountType";
-            combo_AccountType.Size = new Size(150, 33);
+            combo_AccountType.Size = new Size(198, 33);
             combo_AccountType.TabIndex = 3;
             combo_AccountType.SelectedIndexChanged += combo_AccountType_SelectedIndexChanged;
             // 
@@ -110,35 +112,35 @@
             // 
             txt_AccName.Location = new Point(159, 58);
             txt_AccName.Name = "txt_AccName";
-            txt_AccName.Size = new Size(150, 31);
+            txt_AccName.Size = new Size(198, 31);
             txt_AccName.TabIndex = 6;
             // 
             // txt_BankBalance
             // 
-            txt_BankBalance.Location = new Point(159, 108);
+            txt_BankBalance.Location = new Point(159, 102);
             txt_BankBalance.Name = "txt_BankBalance";
-            txt_BankBalance.Size = new Size(150, 31);
+            txt_BankBalance.Size = new Size(198, 31);
             txt_BankBalance.TabIndex = 7;
             // 
             // txt_BankInterest
             // 
             txt_BankInterest.Location = new Point(159, 157);
             txt_BankInterest.Name = "txt_BankInterest";
-            txt_BankInterest.Size = new Size(150, 31);
+            txt_BankInterest.Size = new Size(198, 31);
             txt_BankInterest.TabIndex = 8;
             // 
             // txt_credlimit
             // 
             txt_credlimit.Location = new Point(159, 207);
             txt_credlimit.Name = "txt_credlimit";
-            txt_credlimit.Size = new Size(150, 31);
+            txt_credlimit.Size = new Size(198, 31);
             txt_credlimit.TabIndex = 9;
             // 
             // btn_cancel
             // 
             btn_cancel.BackColor = Color.Red;
             btn_cancel.ForeColor = Color.White;
-            btn_cancel.Location = new Point(24, 390);
+            btn_cancel.Location = new Point(24, 401);
             btn_cancel.Name = "btn_cancel";
             btn_cancel.Size = new Size(112, 34);
             btn_cancel.TabIndex = 10;
@@ -148,7 +150,7 @@
             // 
             // btn_submit
             // 
-            btn_submit.Location = new Point(197, 390);
+            btn_submit.Location = new Point(245, 401);
             btn_submit.Name = "btn_submit";
             btn_submit.Size = new Size(112, 34);
             btn_submit.TabIndex = 11;
@@ -159,7 +161,7 @@
             // dgv_transactions
             // 
             dgv_transactions.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgv_transactions.Location = new Point(348, 102);
+            dgv_transactions.Location = new Point(430, 102);
             dgv_transactions.Name = "dgv_transactions";
             dgv_transactions.RowHeadersWidth = 62;
             dgv_transactions.Size = new Size(544, 322);
@@ -168,7 +170,7 @@
             // 
             // btn_AddTransaction
             // 
-            btn_AddTransaction.Location = new Point(348, 19);
+            btn_AddTransaction.Location = new Point(430, 19);
             btn_AddTransaction.Name = "btn_AddTransaction";
             btn_AddTransaction.Size = new Size(112, 34);
             btn_AddTransaction.TabIndex = 13;
@@ -178,7 +180,7 @@
             // 
             // btn_ShowTransactions
             // 
-            btn_ShowTransactions.Location = new Point(466, 19);
+            btn_ShowTransactions.Location = new Point(548, 19);
             btn_ShowTransactions.Name = "btn_ShowTransactions";
             btn_ShowTransactions.Size = new Size(170, 34);
             btn_ShowTransactions.TabIndex = 14;
@@ -188,7 +190,7 @@
             // 
             // btn_EditTransaction
             // 
-            btn_EditTransaction.Location = new Point(642, 19);
+            btn_EditTransaction.Location = new Point(724, 19);
             btn_EditTransaction.Name = "btn_EditTransaction";
             btn_EditTransaction.Size = new Size(112, 34);
             btn_EditTransaction.TabIndex = 15;
@@ -198,7 +200,7 @@
             // 
             // btn_DeleteTransaction
             // 
-            btn_DeleteTransaction.Location = new Point(760, 19);
+            btn_DeleteTransaction.Location = new Point(842, 18);
             btn_DeleteTransaction.Name = "btn_DeleteTransaction";
             btn_DeleteTransaction.Size = new Size(112, 34);
             btn_DeleteTransaction.TabIndex = 16;
@@ -209,7 +211,7 @@
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(554, 65);
+            label6.Location = new Point(639, 65);
             label6.Name = "label6";
             label6.Size = new Size(141, 25);
             label6.TabIndex = 17;
@@ -218,7 +220,7 @@
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(27, 291);
+            label7.Location = new Point(26, 337);
             label7.Name = "label7";
             label7.Size = new Size(100, 50);
             label7.TabIndex = 18;
@@ -226,16 +228,35 @@
             // 
             // txt_RemainingFunds
             // 
-            txt_RemainingFunds.Location = new Point(159, 302);
+            txt_RemainingFunds.Location = new Point(159, 337);
             txt_RemainingFunds.Name = "txt_RemainingFunds";
-            txt_RemainingFunds.Size = new Size(150, 31);
+            txt_RemainingFunds.Size = new Size(198, 31);
             txt_RemainingFunds.TabIndex = 19;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(26, 269);
+            label8.Name = "label8";
+            label8.Size = new Size(78, 50);
+            label8.TabIndex = 20;
+            label8.Text = "Date of \r\nCreation\r\n";
+            // 
+            // dt_Creation
+            // 
+            dt_Creation.Location = new Point(159, 269);
+            dt_Creation.Name = "dt_Creation";
+            dt_Creation.Size = new Size(198, 31);
+            dt_Creation.TabIndex = 21;
+            dt_Creation.ValueChanged += dateTimePicker1_ValueChanged;
             // 
             // AccountDetailsForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(916, 438);
+            ClientSize = new Size(992, 447);
+            Controls.Add(dt_Creation);
+            Controls.Add(label8);
             Controls.Add(txt_RemainingFunds);
             Controls.Add(label7);
             Controls.Add(label6);
@@ -285,5 +306,7 @@
         private Label label6;
         private Label label7;
         private TextBox txt_RemainingFunds;
+        private Label label8;
+        private DateTimePicker dt_Creation;
     }
 }
