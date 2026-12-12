@@ -15,7 +15,9 @@ namespace FinanceTrackerV2._1.DataTypes
 
         public int AccountID;
 
-        public int PortfolioID; 
+        public int PortfolioID;
+
+        public DateTime CreationDate;
 
 
 
@@ -67,6 +69,10 @@ namespace FinanceTrackerV2._1.DataTypes
             return 0;
         }
 
+        public virtual double RetrieveBalance(DateTime d)
+        {
+            return 0;
+        }
 
     }
 }

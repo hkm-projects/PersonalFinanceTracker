@@ -51,6 +51,7 @@ namespace FinanceTrackerV2._1.UserInterface
             InitializeComponent();
             CurrentAccount = a;
             parent = pform;
+            dt_Creation.Value = a.CreationDate;
             if (a is BankAccount)
             {
                 BankAccount b = (BankAccount)a;
@@ -91,10 +92,10 @@ namespace FinanceTrackerV2._1.UserInterface
             DataGridViewRow trow = dgv_transactions.SelectedRows[0];
             int tid = Convert.ToInt32(trow.Cells[0].Value);
             List<Transaction> transactions = dbmanager.RetrieveTransactions(Acc_ID);
-            
-            foreach(Transaction t in transactions)
+
+            foreach (Transaction t in transactions)
             {
-                if(t.TransactionID == tid)
+                if (t.TransactionID == tid)
                 {
                     current = t;
                 }
@@ -118,7 +119,7 @@ namespace FinanceTrackerV2._1.UserInterface
 
         private void btn_DeleteTransaction_Click(object sender, EventArgs e)
         {
-            if(dgv_transactions.SelectedRows.Count != 1)
+            if (dgv_transactions.SelectedRows.Count != 1)
             {
                 MessageBox.Show("Please choose only one transaction to delete", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
@@ -174,7 +175,8 @@ namespace FinanceTrackerV2._1.UserInterface
                     string acc_name = txt_AccName.Text;
                     double balance = Convert.ToDouble(txt_BankBalance.Text);
                     double rate = Convert.ToDouble(txt_BankInterest.Text);
-                    BankAccount b = new BankAccount(Acc_ID, 1, acc_name, rate, balance);
+                    DateTime creation = dt_Creation.Value;
+                    BankAccount b = new BankAccount(Acc_ID, 1, acc_name, rate, balance,creation);
 
                     if (Acc_ID == 0)
                     {
@@ -191,7 +193,8 @@ namespace FinanceTrackerV2._1.UserInterface
                 {
                     string acc_name = txt_AccName.Text;
                     double limit = Convert.ToDouble(txt_credlimit.Text);
-                    CreditAccount c = new CreditAccount(Acc_ID, 1, acc_name, limit);
+                    DateTime creation = dt_Creation.Value;
+                    CreditAccount c = new CreditAccount(Acc_ID, 1, acc_name, limit,creation);
 
 
                     if (Acc_ID == 0)
@@ -246,12 +249,12 @@ namespace FinanceTrackerV2._1.UserInterface
 
 
             }
-            dgv_transactions.DataSource = table;                               
-            
-           txt_RemainingFunds.Text = Convert.ToString(CurrentAccount.RetrieveBalance());
-            
+            dgv_transactions.DataSource = table;
 
-            
+            txt_RemainingFunds.Text = Convert.ToString(CurrentAccount.RetrieveBalance());
+
+
+
 
         }
 
@@ -264,6 +267,9 @@ namespace FinanceTrackerV2._1.UserInterface
             }
         }
 
-        
+        private void dateTimePicker1_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

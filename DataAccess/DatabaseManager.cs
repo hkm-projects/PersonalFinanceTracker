@@ -92,14 +92,15 @@ namespace FinanceTrackerV2._1.DataAccess
 
             var insert = DBConnection.CreateCommand();
             insert.CommandText = """
-                INSERT INTO Accounts(PortfolioID,Type,AccountName)
-                values($pID,$type,$accname);
+                INSERT INTO Accounts(PortfolioID,Type,AccountName,CreationDate)
+                values($pID,$type,$accname,$date);
 
                 """;
 
             insert.Parameters.AddWithValue("$pID", bankacc.PortfolioID);
             insert.Parameters.AddWithValue("$type", "BANK");
             insert.Parameters.AddWithValue("$accname", bankacc.Name);
+            insert.Parameters.AddWithValue("$date", bankacc.CreationDate.ToString("yyyy-MM-dd"));
 
             insert.ExecuteNonQuery();
 
@@ -124,14 +125,15 @@ namespace FinanceTrackerV2._1.DataAccess
 
             var insert = DBConnection.CreateCommand();
             insert.CommandText = """
-                INSERT INTO Accounts(PortfolioID,Type,AccountName)
-                values($pID,$type,$accname);
+                INSERT INTO Accounts(PortfolioID,Type,AccountName,CreationDate)
+                values($pID,$type,$accname,$date);
 
                 """;
 
             insert.Parameters.AddWithValue("$pID", credacc.PortfolioID);
             insert.Parameters.AddWithValue("$type", "CREDIT");
             insert.Parameters.AddWithValue("$accname", credacc.Name);
+            insert.Parameters.AddWithValue("$date", credacc.CreationDate.ToString("yyyy-MM-dd"));
 
             insert.ExecuteNonQuery();
 
@@ -395,7 +397,7 @@ namespace FinanceTrackerV2._1.DataAccess
                 IFNULL(a.AccountID,-1) as ValidAccount,
                 IFNULL(t.TransactionID,-1) as ValidTransaction,
                 p.PortfolioID,p.Name as PortfolioName,
-                a.AccountID, a.Type, a.AccountName, 
+                a.AccountID, a.Type, a.AccountName,a.CreationDate,
                 b.InterestRate,b.Balance,
                 c.CreditLimit,
                 t.TransactionID,t.Amount,t.name as TransactionName,t.Category,t.Date
@@ -474,12 +476,13 @@ namespace FinanceTrackerV2._1.DataAccess
                 {
                     string type = (string)reader["Type"];
                     string acc_name = (string)reader["AccountName"];
+                    DateTime creationDate = Convert.ToDateTime(reader["CreationDate"]);
                     if (type == "BANK")
                     {
 
                         double interestRate = (double)reader["InterestRate"];
                         double balance = (double)reader["Balance"];
-                        BankAccount b = new BankAccount(accountID, currentPortfolio.PortfolioID, acc_name,interestRate,balance);
+                        BankAccount b = new BankAccount(accountID, currentPortfolio.PortfolioID, acc_name,interestRate,balance,creationDate);
                         currentPortfolio.Accounts.Add(b);
                         currentAccount = b;
                     }
@@ -487,7 +490,7 @@ namespace FinanceTrackerV2._1.DataAccess
                     else
                     {
                         double limit = (double)reader["CreditLimit"];
-                        CreditAccount c = new CreditAccount(accountID, currentPortfolio.PortfolioID, acc_name, limit);
+                        CreditAccount c = new CreditAccount(accountID, currentPortfolio.PortfolioID, acc_name, limit,creationDate);
                         currentPortfolio.Accounts.Add(c);
                         currentAccount = c;
                     }
@@ -544,7 +547,7 @@ namespace FinanceTrackerV2._1.DataAccess
             var retrieve = DBConnection.CreateCommand();
 
             retrieve.CommandText = """
-                SELECT AccountID, PortfolioID, Type, AccountName
+                SELECT AccountID, PortfolioID, Type, AccountName, CreationDate
                 FROM Accounts 
                 Where PortfolioID = $pid;
 
@@ -561,6 +564,7 @@ namespace FinanceTrackerV2._1.DataAccess
                 a.AccountID = reader.GetInt32(0);
                 a.PortfolioID = reader.GetInt32(1);
                 a.Name = reader.GetString(3);
+                a.CreationDate = Convert.ToDateTime(reader.GetString(4));
 
                 result.Add(a);
             }
