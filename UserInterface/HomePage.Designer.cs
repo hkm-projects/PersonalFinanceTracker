@@ -37,6 +37,10 @@
             btn_refresh = new Button();
             combo_ChooseGoal = new ComboBox();
             lbl_GoalPredict = new Label();
+            lbl_averageChange = new Label();
+            label2 = new Label();
+            txt_additionalMonthly = new TextBox();
+            button1 = new Button();
             ((System.ComponentModel.ISupportInitialize)chart1).BeginInit();
             SuspendLayout();
             // 
@@ -66,7 +70,7 @@
             chart1.ChartAreas.Add(chartArea2);
             legend2.Name = "Legend1";
             chart1.Legends.Add(legend2);
-            chart1.Location = new Point(28, 165);
+            chart1.Location = new Point(20, 195);
             chart1.Name = "chart1";
             series2.ChartArea = "ChartArea1";
             series2.Legend = "Legend1";
@@ -104,11 +108,51 @@
             lbl_GoalPredict.Size = new Size(0, 25);
             lbl_GoalPredict.TabIndex = 5;
             // 
+            // lbl_averageChange
+            // 
+            lbl_averageChange.AutoSize = true;
+            lbl_averageChange.Location = new Point(378, 28);
+            lbl_averageChange.Name = "lbl_averageChange";
+            lbl_averageChange.Size = new Size(213, 25);
+            lbl_averageChange.TabIndex = 6;
+            lbl_averageChange.Text = "Average Monthly Change";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(28, 128);
+            label2.Name = "label2";
+            label2.Size = new Size(331, 25);
+            label2.TabIndex = 7;
+            label2.Text = "How much more can you save monthly?";
+            // 
+            // txt_additionalMonthly
+            // 
+            txt_additionalMonthly.Location = new Point(378, 128);
+            txt_additionalMonthly.Name = "txt_additionalMonthly";
+            txt_additionalMonthly.Size = new Size(150, 31);
+            txt_additionalMonthly.TabIndex = 8;
+            txt_additionalMonthly.Text = "0";
+            // 
+            // button1
+            // 
+            button1.Location = new Point(534, 128);
+            button1.Name = "button1";
+            button1.Size = new Size(108, 34);
+            button1.TabIndex = 9;
+            button1.Text = "Recalculate";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
             // HomePage
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1154, 875);
+            ClientSize = new Size(1154, 903);
+            Controls.Add(button1);
+            Controls.Add(txt_additionalMonthly);
+            Controls.Add(label2);
+            Controls.Add(lbl_averageChange);
             Controls.Add(lbl_GoalPredict);
             Controls.Add(combo_ChooseGoal);
             Controls.Add(btn_refresh);
@@ -130,5 +174,9 @@
         private Button btn_refresh;
         private ComboBox combo_ChooseGoal;
         private Label lbl_GoalPredict;
+        private Label lbl_averageChange;
+        private Label label2;
+        private TextBox txt_additionalMonthly;
+        private Button button1;
     }
 }
