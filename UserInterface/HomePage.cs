@@ -20,7 +20,7 @@ namespace FinanceTrackerV2._1.UserInterface
         DatabaseManager dbmanager = null;
         List<Goal> goals = null;
         List<Portfolio> portfolios = null;
-       double averageChange = 0;
+        double averageChange = 0;
 
         public HomePage()
         {
@@ -69,6 +69,7 @@ namespace FinanceTrackerV2._1.UserInterface
                 if (firstMonth)
                 {
                     firstMonth = false;
+                    previousFunds = y;
                 }
                 else
                 {
@@ -76,9 +77,9 @@ namespace FinanceTrackerV2._1.UserInterface
                     previousFunds = y;
                     numMonths += 1;
                     averageChange = CalculateAverage(averageChange, monthlyChange, numMonths);
-                    
+
                 }
-                       
+
 
             }
             s1.ChartArea = "Finances";
@@ -123,7 +124,7 @@ namespace FinanceTrackerV2._1.UserInterface
 
             }
 
-
+            lbl_averageChange.Text = "Average Monthly Change: " + averageChange.ToString("F1");
 
 
         }
@@ -150,19 +151,36 @@ namespace FinanceTrackerV2._1.UserInterface
 
         private void combo_ChooseGoal_SelectedIndexChanged(object sender, EventArgs e)
         {
+            forecastCalculation();
+        }
+
+        private void forecastCalculation()
+        {
             lbl_GoalPredict.Text = "";
-            if(combo_ChooseGoal.SelectedIndex != 0)
+            if (combo_ChooseGoal.SelectedIndex != 0)
             {
                 string g_name = combo_ChooseGoal.SelectedItem.ToString();
-                foreach(Goal g in goals)
+
+                double additionalMonthly = 0;
+                try
                 {
-                    if(g.Name == g_name)
+                    additionalMonthly = Convert.ToDouble(txt_additionalMonthly.Text);
+                }
+
+                catch
+                {
+                    additionalMonthly = 0;
+                }
+
+                foreach (Goal g in goals)
+                {
+                    if (g.Name == g_name)
                     {
                         double remaining = g.Amount - portfolios[0].TotalBalance();
 
-                        if(remaining > 0)
+                        if (remaining > 0)
                         {
-                            double CompletionTime = remaining / averageChange;
+                            double CompletionTime = remaining / (averageChange + additionalMonthly);
                             lbl_GoalPredict.Text = "Need " + CompletionTime.ToString("F1") + " months to reach goal.";
                         }
 
@@ -172,7 +190,7 @@ namespace FinanceTrackerV2._1.UserInterface
                         }
                     }
                 }
-                
+
             }
         }
 
@@ -183,6 +201,11 @@ namespace FinanceTrackerV2._1.UserInterface
             average = ((previous * (n - 1)) + newValue) / n;
 
             return average;
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            forecastCalculation();
         }
     }
 }
