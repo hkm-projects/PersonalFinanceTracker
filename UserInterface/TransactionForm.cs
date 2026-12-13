@@ -28,7 +28,7 @@ namespace FinanceTrackerV2._1.UserInterface
 
         }
 
-        public TransactionForm(AccountDetailsForm adform,int acc_ID)
+        public TransactionForm(AccountDetailsForm adform, int acc_ID)
         {
             InitializeComponent();
             combo_category.SelectedIndex = 0;
@@ -83,10 +83,10 @@ namespace FinanceTrackerV2._1.UserInterface
                 {
                     dbmanager.Update(t);
                 }
-               
+
             }
 
-            catch(Exception)
+            catch (Exception)
             {
                 MessageBox.Show("Please enter valid values", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
@@ -94,6 +94,11 @@ namespace FinanceTrackerV2._1.UserInterface
             this.Hide();
 
             parentform.Show();
+        }
+
+        private void combo_category_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

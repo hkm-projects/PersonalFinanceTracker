@@ -127,6 +127,7 @@
             combo_category.Name = "combo_category";
             combo_category.Size = new Size(308, 33);
             combo_category.TabIndex = 9;
+            combo_category.SelectedIndexChanged += combo_category_SelectedIndexChanged;
             // 
             // TransactionForm
             // 
